@@ -10,7 +10,7 @@ Looking for something leaner, I ran into [**yEnc**](https://en.wikipedia.org/wik
 
 ## The Catch
 
-yEnc is **not UTF-8 safe**. It emits bytes across the full 0–255 range, so the output is not clean text in a UTF-8 pipeline. That limits where you can drop it in.
+yEnc is **not UTF-8 safe**. It emits bytes across the full 0–255 range, so the output is not clean text in a UTF-8 pipeline. That limits where you can drop it in. But, the range is perfect for images.
 
 It fits when **both ends agree on the encoding** and UTF-8 isn't in the way. Example: you want to push an image through a form/field that only accepts text (no file upload). Encode client-side with yEnc, and the **server decodes with yEnc** to reconstruct the image, smaller payload than Base64 for the same picture.
 
